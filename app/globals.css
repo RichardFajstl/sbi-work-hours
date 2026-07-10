@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Base */
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --border: #E7E4D8;
+  --text: #23261F;
+  --text-2: #6B6F63;
+  --text-3: #9A9C8F;
+
+  /* Primary accent: pine/moss green */
+  --accent: #3F5B45;
+  --accent-bg: #E6EDE4;
+  --accent-2: #2A4030;
+
+  /* Status */
+  --danger: #B23A2E;
+  --danger-bg: #FBEAE7;
+  --success: #2F7A5C;
+  --success-bg: #E7F3EC;
+
+  /* Per-category accents (used for category pills / left accent bars) */
+  --cat-1: #3F5B45; /* pine green   */
+  --cat-1-bg: #E6EDE4;
+  --cat-2: #B8863B; /* amber        */
+  --cat-2-bg: #F5EBDA;
+  --cat-3: #3B6E92; /* slate blue   */
+  --cat-3-bg: #E4EDF2;
+  --cat-4: #6B5B7A; /* muted plum   */
+  --cat-4-bg: #ECE7F0;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 1px 2px rgba(35, 38, 31, 0.04), 0 8px 24px -12px rgba(35, 38, 31, 0.10);
+  --shadow-card-hover: 0 2px 4px rgba(35, 38, 31, 0.05), 0 14px 32px -14px rgba(35, 38, 31, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0,620 L150,480 L280,560 L430,360 L560,500 L700,300 L860,520 L1000,420 L1200,560 L1200,800 L0,800 Z' fill='%23E6EDE4' opacity='0.5'/%3E%3Cpath d='M0,700 L180,600 L340,660 L520,520 L680,640 L860,540 L1030,660 L1200,600 L1200,800 L0,800 Z' fill='%23E6EDE4' opacity='0.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% min(46vh, 380px);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Numeric values (hours, totals) get tabular figures so columns align. */
+.num, td, .metric p:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+input, select, textarea {
+  width: 100%;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 12px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+textarea { height: auto; padding: 10px 12px; resize: none; }
+
+button {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  height: 42px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-family: 'Manrope', inherit;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+button:hover { background: var(--bg); border-color: var(--text-3); }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  box-shadow: 0 1px 2px rgba(42, 64, 48, 0.15), 0 6px 16px -8px rgba(42, 64, 48, 0.45);
+}
+button.primary:hover { background: var(--accent-2); }
+
+/* Card surface used across dashboard metrics, form panels, and tables. */
+.card, .table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Employee page: a narrow single column on mobile, a wider two-column
+   layout (form + recent entries side by side) once there's room for it. */
+.employee-page {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+.employee-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 860px) {
+  .employee-page { max-width: 880px; }
+  .employee-content { grid-template-columns: 420px 1fr; align-items: start; }
+}
+
+/* Admin page: comfortable reading width on mobile, full dashboard width
+   once there's room for the charts and tables to breathe. */
+.admin-page {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+@media (min-width: 1050px) {
+  .admin-page { max-width: 1080px; }
+}
+
+.metric-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (min-width: 620px) {
+  .metric-grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.dashboard-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 760px) {
+  .dashboard-charts-grid { grid-template-columns: 1.3fr 1fr; }
+}
+
+/* Category picker: a colored left accent bar per category, cycling through
+   the 4 category accent tones, so the same category always reads the same
+   color across the form. */
+.category-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: 18px;
+  min-height: 52px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.category-pill::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: var(--pill-color, var(--border));
+}
+.category-pill.active {
+  background: var(--pill-bg, var(--accent-bg));
+  border-color: var(--pill-color, var(--accent));
+  color: var(--pill-color, var(--accent-2));
+  font-weight: 700;
+}
